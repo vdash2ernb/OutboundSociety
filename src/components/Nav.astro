@@ -4,8 +4,11 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logo-circle.webp';
 import { nav } from '../data/site';
 import RegisterButton from './RegisterButton.astro';
+import { comingUp } from '../data/current-event';
 
 const path = Astro.url.pathname;
+// The header's Register buttons sign people up for Heart & Sole 2027
+const headerRun = comingUp.find((r) => r.shortName === 'Heart & Sole');
 const isActive = (href: string) => (href === '/' ? path === url('/') : path.startsWith(url(href)));
 ---
 
@@ -26,7 +29,7 @@ const isActive = (href: string) => (href === '/' ? path === url('/') : path.star
     }
   </nav>
   <div class="nav__cta">
-    <RegisterButton label="Register" />
+    <RegisterButton run={headerRun} label="Register" />
   </div>
   <button class="nav__toggle" aria-expanded="false" aria-controls="menu" data-menu-toggle>
     <span class="sr">Menu</span>
@@ -42,7 +45,7 @@ const isActive = (href: string) => (href === '/' ? path === url('/') : path.star
       </a>
     ))}
   </nav>
-  <RegisterButton label="Register for the next run" />
+  <RegisterButton run={headerRun} label="Register for Heart & Sole" />
 </div>
 
 <style>
