@@ -44,7 +44,7 @@ export const currentEvent = {
   registrationOpen: true,
   poster: 'hs27-poster', // file name in src/assets/photos (without .jpg)
   posterAlt: 'Heart and Sole 2027 poster: February 14, 2027, 6:00 PM at PIER 88, Liloan, Cebu. ₱150 registration fee.',
-  heroPhoto: 'hnr26-crew', // wide photo behind the Events page header
+  heroPhoto: 'hs26-group-hero', // wide photo behind the Events page header
   featurePhoto: 'hs27-cupid', // portrait (4:5) photo or poster beside the event on the Home page
   featurePhotoAlt: "Heart and Sole 2027 registration is now open: Duster King as Cupid with a bow and arrow. The first 30 registrants receive a special Valentine's gift.",
   // Scroll drift on the Home page photo. Turn off for posters so their text isn't cropped.
