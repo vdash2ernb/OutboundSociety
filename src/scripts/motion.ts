@@ -416,6 +416,22 @@ function horizontalScroll() {
   });
 }
 
+// Review rows drift in opposite directions as the section scrolls through the screen
+// (left row 0 → -50% of its width, right row 0 → +50%), scrubbed for a soft follow
+function reviewDrift() {
+  gsap.utils.toArray<HTMLElement>('[data-drift]').forEach((row) => {
+    gsap.fromTo(
+      row,
+      { xPercent: 0 },
+      {
+        xPercent: row.dataset.drift === 'right' ? 50 : -50,
+        ease: 'none',
+        scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 0.8, invalidateOnRefresh: true },
+      },
+    );
+  });
+}
+
 function magnetic() {
   if (!isDesktop() || isTouch()) return;
   document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
@@ -473,6 +489,7 @@ export async function init() {
   if (!reduced()) {
     reveals();
     horizontalScroll();
+    reviewDrift();
     velocityMarquee();
     velocitySkew();
     magnetic();

@@ -214,18 +214,26 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
         <span class="eyebrow">5.0 ★ on Google</span>
         <SplitHeading lines={['Word on', 'the street.']} />
       </div>
-      <div class="reviews__list">
-        {
-          reviews.map((r, i) => (
-            <figure class="review" data-fade={(i % 2) * 0.1}>
-              <blockquote>“{r.text}”</blockquote>
-              <figcaption>
-                <span class="accent">★★★★★</span> {r.name}
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
+    </div>
+    <!-- Two rows of review cards that drift in opposite directions as you scroll (motion.ts: reviewDrift).
+         Both rows hold every review: while one row shows the first few, the other shows the rest. -->
+    <div class="reviews__rows">
+      {
+        ['left', 'right'].map((dir) => (
+          <div class:list={['reviews__row', `reviews__row--${dir}`]} data-drift={dir} aria-hidden={dir === 'right' ? 'true' : undefined}>
+            {reviews.map((r) => (
+              <figure class="rcard">
+                <div class="rcard__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                <blockquote class="rcard__text">{r.text}</blockquote>
+                <figcaption class="rcard__name">{r.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="wrap reviews__foot">
+      <a class="reviews__more" href="https://maps.app.goo.gl/yWJUMAQzg59KqeHw9" target="_blank" rel="noopener">View more reviews</a>
     </div>
   </section>
 </Base>
@@ -697,25 +705,97 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
     gap: 20px;
     margin-bottom: clamp(40px, 6vw, 80px);
   }
-  .reviews__list {
-    columns: 2 420px;
-    column-gap: clamp(24px, 4vw, 64px);
+  /* Review cards in two rows that drift in opposite directions while the section scrolls past */
+  .reviews__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    overflow: hidden;
+    padding-block: 2px;
   }
-  .review {
-    break-inside: avoid;
-    margin: 0 0 clamp(24px, 4vw, 56px);
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
+  .reviews__row {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    will-change: transform;
   }
-  .review blockquote {
-    margin: 0 0 18px;
-    font-size: clamp(18px, 1.6vw, 24px);
-    line-height: 1.45;
+  .reviews__row--left {
+    align-self: flex-start;
+    padding-left: var(--gutter);
   }
-  .review figcaption {
-    font-weight: 800;
+  /* starts aligned to the right edge (overflowing left) and drifts right */
+  .reviews__row--right {
+    align-self: flex-end;
+    padding-right: var(--gutter);
+  }
+  .rcard {
+    flex: none;
+    width: 430px;
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    background: var(--fg);
+    color: var(--bg);
+    border: 1px solid rgba(10, 10, 9, 0.12);
+    border-radius: 7px;
+  }
+  .rcard__stars {
+    font-size: 17px;
+    letter-spacing: 5px;
+    line-height: 1;
+  }
+  .rcard__text {
+    margin: 0;
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+  }
+  .rcard__name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .reviews__foot {
+    margin-top: clamp(32px, 4vw, 56px);
+    text-align: center;
+  }
+  .reviews__more {
     font-size: 13px;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+  }
+  .reviews__more:hover {
+    color: var(--orange);
+  }
+  @media (max-width: 767px) {
+    .reviews__rows,
+    .reviews__row {
+      gap: 10px;
+    }
+    .rcard {
+      width: 330px;
+      padding: 20px;
+    }
+  }
+  /* Reduce Motion: no drift; one row the visitor can swipe through */
+  :global(html.reduced) .reviews__row--right {
+    display: none;
+  }
+  :global(html.reduced) .reviews__row--left {
+    align-self: stretch;
+    overflow-x: auto;
+    padding-right: var(--gutter);
   }
 </style>
