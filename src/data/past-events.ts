@@ -115,7 +115,7 @@ export const pastEvents = [
   {
     slug: 'roes-birthday-run-2026',
     date: '2026-05-23', // from the event posters
-    name: "Roe's Birthday Run",
+    name: "Roe's Birthday Run 2026",
     fullName: "Roe's Birthday Run 2026",
     headingLines: ["Roe's", 'Birthday Run', '2026'],
     when: 'May 2026',
@@ -179,7 +179,7 @@ export const pastEvents = [
   {
     slug: 'heart-and-sole-2026',
     date: '2026-02-14', // from the event posters
-    name: 'Heart & Sole',
+    name: 'Heart & Sole 2026',
     fullName: 'Heart & Sole 2026',
     headingLines: ['Heart', '& Sole', '2026'],
     when: 'February 2026',
