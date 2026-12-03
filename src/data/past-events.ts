@@ -129,7 +129,7 @@ export const pastEvents = [
       'Back in Catarman, the first 100 finishers got a free post-run meal, and the top 5 finishers were recognized at the finish line.',
     ],
     cover: 'roes-birthday-run-2026-liloan-cebu',
-    photos: ['roe26-medal', 'runner-lights', 'night-runner'],
+    photos: ['roe26-medal', 'roe26-gallery-24', 'roe26-gallery-37'],
     gallery: [
       'roes-birthday-run-2026-liloan-cebu',
       'roe26-medal',
@@ -193,7 +193,7 @@ export const pastEvents = [
       'The awards were as much fun as the run: the fastest couple, the most senior runner on the route, and a barefoot “Cinderella Man” who ran the whole way without shoes.',
     ],
     cover: 'hs26-medals',
-    photos: ['hs26-medals', 'hs26-poster', 'night-group'],
+    photos: ['hs26-medals', 'hs26-gallery-25', 'hs26-gallery-01'],
     gallery: [
       'hs26-medals',
       'hs26-gallery-01',
