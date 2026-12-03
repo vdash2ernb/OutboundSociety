@@ -120,8 +120,8 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
   <section class="section next">
     <div class="wrap next__grid">
       <div class="next__media">
-        <Photo name={currentEvent.featurePhoto} alt={currentEvent.featurePhotoAlt} sizes="(max-width: 900px) 100vw, 55vw" parallax />
-        <span class="next__tag">{currentEvent.featureTag}</span>
+        <Photo name={currentEvent.featurePhoto} alt={currentEvent.featurePhotoAlt} sizes="(max-width: 900px) 100vw, 55vw" parallax={currentEvent.featureParallax} />
+        {currentEvent.featureTag && <span class="next__tag">{currentEvent.featureTag}</span>}
       </div>
       <div class="next__info">
         <span class="eyebrow">Next run · Registration {currentEvent.registrationOpen ? 'open' : 'closed'}</span>

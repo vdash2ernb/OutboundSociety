@@ -4,82 +4,67 @@
 // ─────────────────────────────────────────────────────────────
 
 export const currentEvent = {
-  name: 'Pit Señor Fiesta Run 2027',
+  name: 'Heart & Sole 2027',
   // The run's own page lives at /events/<slug>/
-  slug: 'pit-senyor-fiesta-run-2027',
+  slug: 'heart-and-sole-2027',
   // How the name breaks across lines in the big headings
-  headingLines: ['Pit Señor', 'Fiesta Run', '2027'],
-  tagline: 'Start 2027 with faith, fitness and purpose.',
+  headingLines: ['Heart', '& Sole', '2027'],
+  tagline: 'Our Valentine\'s run is back.',
   // One or two sentences under the big heading on the Events page and the run's page
-  heroLede: 'Run 3 km or 10 km through Suba, stay for the lechon, and help rebuild the Señor Santo Niño Chapel.',
+  heroLede: 'Run 1 km or 5 km at PIER 88, Liloan on February 14 at 6:00 PM. ₱150 gets you a race bib, an acrylic medal, post-run snacks, event photos and a raffle entry.',
   // For search results and social shares (keep under ~160 characters)
   description:
-    'Pit Señor Fiesta Run 2027: Jan 3 in Sitio Suba, Poblacion, Liloan, Cebu. 3 km ₱350 or 10 km ₱450, with lechon, raffle and cash prizes. Register online.',
+    "Heart & Sole 2027: Outbound Society's Valentine's run on Feb 14, 6 PM at PIER 88, Liloan, Cebu. 1 km or 5 km for ₱150, with a medal and raffle. Register online.",
   // A few short paragraphs for the run's page
   story: [
-    "Our first run of 2027 is a fiesta run. On January 3, we're running through Sitio Suba in Poblacion, Liloan for the Pit Señor Fiesta Run, organized with the Suba Sto. Niño Association.",
-    'Every registration helps raise funds to replace the ceiling of the Señor Santo Niño Chapel in Suba. Pick the 3 km fun run or take on the 10 km, and race for cash prizes if you want to: the top 3 men and women in each distance win up to ₱3,000.',
-    'After the finish there is post-run lechon and a raffle with prizes from our sponsors. Walk, jog or run: every finisher counts. Viva Pit Señor!',
+    "Heart & Sole is our Valentine's run, and it's back on February 14, 2027 at 6:00 PM at PIER 88 in Liloan, Cebu. Bring your partner, your friends or just yourself.",
+    'Pick the 1 km or the 5 km. Entry is ₱150 for either distance and gets you a race bib, an acrylic medal, post-run snacks, event photos and a raffle entry.',
+    "The first 30 registrants get a Valentine's gift from Chen's Creations. Walk, jog or run: every finisher counts.",
   ],
   // Photos from a past run, shown on this run's page until race day
-  galleryFrom: 'haunted-night-run-2026',
+  galleryFrom: 'heart-and-sole-2026',
   // Race day (Philippine time, UTC+8). Used for the countdown and search engines' event listings.
-  // The gun-start time hasn't been announced yet, so the countdown runs to the start of the day.
-  date: '2027-01-03',
-  startsAt: '2027-01-03T00:00:00+08:00',
-  registrationOpens: '2026-10-29T00:00:00+08:00',
+  date: '2027-02-14',
+  startsAt: '2027-02-14T18:00:00+08:00',
+  registrationOpens: '2026-12-01T09:00:00+08:00',
   // Leave both empty while there is no announced deadline
   registrationClosesAt: '',
   registrationCloses: '',
-  dateLabel: 'January 3, 2027',
-  venue: 'Sitio Suba',
-  address: 'Poblacion, Liloan, Cebu',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sitio+Suba+Poblacion+Liloan+Cebu',
-  fee: 'From ₱350',
-  price: '350', // lowest entry fee in pesos, for search engines
-  feeNote: '3 km ₱350 · 10 km ₱450',
-  distances: '3 km · 10 km',
-  registerUrl: 'https://forms.gle/oJAswEfAtsa95upa9',
-  registerNote: 'Register online, or onsite at BIG APPLE by the bay.',
+  dateLabel: 'February 14, 2027',
+  venue: 'PIER 88',
+  address: 'Liloan, Cebu',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=PIER+88+Liloan+Cebu',
+  fee: '₱150',
+  price: '150', // lowest entry fee in pesos, for search engines
+  feeNote: '1 km or 5 km · ₱150',
+  distances: '1 km · 5 km',
+  registerUrl: 'https://forms.gle/RVUe3YHv4brLHLoH7',
+  registerNote: "Register online. The first 30 registrants get a Valentine's gift from Chen's Creations.",
   // Set to false once registration closes to swap the button for "Registration closed".
   registrationOpen: true,
-  poster: 'pit-senyor-poster', // file name in src/assets/photos (without .jpg)
+  poster: 'hs27-poster', // file name in src/assets/photos (without .jpg)
+  posterAlt: 'Heart and Sole 2027 poster: February 14, 2027, 6:00 PM at PIER 88, Liloan, Cebu. ₱150 registration fee.',
   heroPhoto: 'hnr26-crew', // wide photo behind the Events page header
-  featurePhoto: 'hnr26-joy', // portrait photo beside the event on the Home page
-  featurePhotoAlt: 'A runner celebrating at the Haunted Night Run 2026',
-  featureTag: 'Our last run · 548 runners',
+  featurePhoto: 'hs27-cupid', // portrait (4:5) photo or poster beside the event on the Home page
+  featurePhotoAlt: "Heart and Sole 2027 registration is now open: Duster King as Cupid with a bow and arrow. The first 30 registrants receive a special Valentine's gift.",
+  // Scroll drift on the Home page photo. Turn off for posters so their text isn't cropped.
+  featureParallax: false,
+  // Small label over the Home page photo. Leave empty to hide it (best for posters).
+  featureTag: '',
   // Race-day program. Leave empty until it's announced (the block is hidden when empty).
-  schedule: [] as { time: string; label: string }[],
+  schedule: [{ time: '6:00 PM', label: 'Race start at PIER 88' }] as { time: string; label: string }[],
   categories: [
-    { name: '3 km', detail: '₱350. Fun run for every age. Top 3 men and women win ₱2,000, ₱1,500 and ₱1,000.' },
-    { name: '10 km', detail: '₱450. Top 3 men and women win ₱3,000, ₱2,000 and ₱1,000.' },
+    { name: '1 km', detail: '₱150. A short run for families and first-timers.' },
+    { name: '5 km', detail: '₱150. Same entry fee, longer route.' },
   ],
-  included: ['Race bib', "Finisher's medal", 'Post-run lechon', 'Raffle entry'],
-  notes:
-    'Every registration helps raise funds to replace the ceiling of the Señor Santo Niño Chapel. Race-day updates are posted by the Suba Sto. Niño Association on Facebook.',
+  included: ['Race bib', 'Acrylic medal', 'Post-run snacks', 'Event photos', 'Raffle entry'],
+  notes: 'Race-day updates are posted on our Facebook page.',
   // Kids' candy stations (Haunted Night Run only). Hidden when empty.
   candyStations: [] as string[],
-  // Logos from the "Our valued sponsors" poster (updated Nov 22, 2026), plus earlier partners
-  sponsors: [
-    'Little Santorini Mountain Resort',
-    'Bakeria Box',
-    'BIG APPLE by the bay',
-    'Sisterfields Coffee & Pastry',
-    'vivo',
-    'MJ Royal Enterprises',
-    'BLUETTI Power Hub',
-    'KentLloyd Autoparts',
-    'Supremacy International',
-    'Wise Choice Supplements Cebu',
-    'Angela Hair and Nail Salon by Beth',
-    'Japal Food Manufacturing',
-    'Calamansi Zero',
-    'ZM Suba Best Lechon Belly',
-  ],
+  sponsors: ["Chen's Creations"],
   // The sponsor poster, shown on the run page. Leave empty to hide it.
-  sponsorPoster: 'pit-senyor-sponsors',
-  sponsorPosterAlt:
-    'Pit Señor Fiesta Run Suba 2027 sponsors: Wise Choice, MJ Royal Enterprises, ZM Suba Best Lechon Belly, Sisterfields Coffee & Pastry, KentLloyd Autoparts, Supremacy International, Angela Hair and Nail Salon by Beth, Calamansi Zero, Little Santorini Mountain Resort, vivo and Japal Food Manufacturing',
+  sponsorPoster: '',
+  sponsorPosterAlt: '',
 };
 
 // The runs after this one, soonest first. Shown under "Coming up" on the Events page.
@@ -105,24 +90,6 @@ export const comingUp = [
     link: 'https://strava.app.link/9qbX0VCni8b',
     linkLabel: 'Join the Strava group',
     soonNote: 'Registration and race-bib details are posted in our Strava group.',
-  },
-  {
-    name: 'Heart & Sole 2027',
-    shortName: 'Heart & Sole',
-    headingLines: ['Heart & Sole', '2027'],
-    registerUrl: 'https://forms.gle/RVUe3YHv4brLHLoH7',
-    registrationOpen: true,
-    dateLabel: 'February 14, 2027',
-    date: '2027-02-14',
-    virtual: false,
-    place: 'Liloan, Cebu · 1 km or 5 km · ₱150',
-    blurb:
-      "Our Valentine's run is back. ₱150 gets you a race bib and medal, Valentine's sweets, official event photos and a raffle entry. The first 30 registrants get a Valentine's gift from Chen's Creations.",
-    poster: 'hs26-medals',
-    posterAlt: 'Heart & Sole medals from the 2026 run',
-    link: 'https://www.facebook.com/OutboundSociety/',
-    linkLabel: 'Get notified on Facebook',
-    soonNote: 'Registration opens December 1, 2026 at 9:00 AM.',
   },
 ];
 

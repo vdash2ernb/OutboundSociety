@@ -9,7 +9,7 @@ import { currentEvent as ev } from '../data/current-event';
   <!-- Keeps heading levels in order (h1 → h2 → h3) for screen readers -->
   <h2 class="sr-only">{ev.name} details</h2>
   <div class="details__poster">
-    <Photo name={ev.poster} alt={`${ev.name} poster`} sizes="(max-width: 900px) 100vw, 40vw" />
+    <Photo name={ev.poster} alt={ev.posterAlt} sizes="(max-width: 900px) 100vw, 40vw" />
   </div>
   <div class="details__body">
     {

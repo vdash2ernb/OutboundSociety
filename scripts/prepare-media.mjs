@@ -94,8 +94,8 @@ const photos = [
   ['duster-king', `${FB}/duster-king/iskwad-album.jpg`],
   ['duster-king-fotopedia', `${FB}/duster-king/balitang-bisdak.jpg`],
   // Upcoming
-  ['pit-senyor-poster', tl(270)],
-  ['pit-senyor-sponsors', `${FB}/posters-2026-11/pit-senyor-2027-sponsors.jpg`],
+  ['hs27-poster', `${FB}/posters-2026-12/heart-and-sole-2027-poster.png`],
+  ['hs27-cupid', `${FB}/posters-2026-12/heart-and-sole-2027-cupid.webp`],
   ['santa-run-poster', `${FB}/posters-2026-11/santa-run-2026-poster.jpg`],
 ];
 

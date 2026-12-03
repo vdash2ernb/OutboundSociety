@@ -3,21 +3,18 @@ import { url } from '../lib/url';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-circle.webp';
 import { site, nav } from '../data/site';
-import { currentEvent, comingUp } from '../data/current-event';
+import { currentEvent } from '../data/current-event';
 import RegisterButton from './RegisterButton.astro';
 import SplitHeading from './SplitHeading.astro';
-
-// The footer's Register button signs people up for Heart & Sole 2027
-const footerRun = comingUp.find((r) => r.shortName === 'Heart & Sole');
 ---
 
 <footer class="footer" id="contact">
   <div class="wrap">
     <div class="footer__cta">
-      <span class="eyebrow">Next up: {(footerRun ?? currentEvent).name}</span>
+      <span class="eyebrow">Next up: {currentEvent.name}</span>
       <SplitHeading lines={['See you at', 'the start line.']} accentLast />
       <div class="footer__actions">
-        <RegisterButton run={footerRun} />
+        <RegisterButton />
         <a class="btn btn--ghost" href={site.facebook} target="_blank" rel="noopener">Follow on Facebook <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
