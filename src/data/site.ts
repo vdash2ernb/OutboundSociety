@@ -39,4 +39,8 @@ export const reviews = [
     name: 'Mary Jhoann Serencio',
     text: 'Great running community with a unique style and a welcoming atmosphere! Kudos to the organizer for bringing people together and creating such a fun and motivating environment for runners.',
   },
+  {
+    name: 'MJ Dano',
+    text: "I’ve witnessed how much heart, effort, and dedication goes into organizing a community event, and Outbound Society’s Haunted Night Run 2026 was proof of what passion and purpose can achieve. What started as a community running event in Liloan became something much bigger, gaining attention not only from local media but also from national news. It was inspiring to see our little community make such a big noise! Beyond the runners, medals, and activities, what truly stood out was the experience, the community spirit, and the effort to bring people together through running. You can really feel that this event was organized with heart, not just for recognition, but to create meaningful experiences for people. A huge congratulations to the organizers and everyone behind Outbound Society. Thank you for putting Liloan on the map and showing that even a community-driven event can make a national impact. Keep doing what you do. The community needs more people and organizations like you. Looking forward to more successful runs!",
+  },
 ];
