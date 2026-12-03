@@ -188,7 +188,8 @@ const photos = [
   // Upcoming
   ['hs27-poster', `${FB}/posters-2026-12/heart-and-sole-2027-poster.png`],
   ['hs27-cupid', `${FB}/posters-2026-12/heart-and-sole-2027-cupid.webp`],
-  ['santa-run-poster', `${FB}/posters-2026-11/santa-run-2026-poster.jpg`],
+  ['santa-run-feature', `${FB}/posters-2026-12/santa-run-2026-register-now.webp`, { frame: [1600, 2000], y: 0.55, sky: '#5c060c', ground: '#fffff6' }],
+  ['santa-run-poster', `${FB}/posters-2026-12/santa-run-2026-register-now.webp`],
 ];
 
 const outDir = 'src/assets/photos';
@@ -196,7 +197,25 @@ fs.mkdirSync(outDir, { recursive: true });
 for (const [name, src, opts = {}] of photos) {
   const out = path.join(outDir, `${name}.jpg`);
   let img = sharp(src).rotate();
-  if (opts.square) {
+  if (opts.frame) {
+    // Landscape poster in a portrait frame (e.g. 4:5) without cropping it: the poster's own sky colour
+    // (opts.sky, with a few snowflakes) fills above it and its ground colour (opts.ground) below
+    const [fw, fh] = opts.frame;
+    const poster = await sharp(src).rotate().resize({ width: fw, kernel: 'lanczos3' }).sharpen({ sigma: 0.5 }).toBuffer();
+    const { height: ph } = await sharp(poster).metadata();
+    // fade the poster's top edge into the sky so there is no seam
+    const fade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${fw}" height="${ph}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity="0"/><stop offset="${(60 / ph).toFixed(3)}" stop-opacity="1"/></linearGradient></defs><rect width="${fw}" height="${ph}" fill="url(#g)"/></svg>`);
+    const fg = await sharp(poster).ensureAlpha().composite([{ input: fade, blend: 'dest-in' }]).png().toBuffer();
+    const top = Math.round((fh - ph) * opts.y);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const flakes = Array.from({ length: 70 }, () => {
+      const r = 2 + rnd() ** 3 * 16;
+      return `<circle cx="${(rnd() * fw).toFixed(0)}" cy="${(rnd() * (top + 40)).toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(0.35 + rnd() * 0.6).toFixed(2)}"${r > 9 ? ' filter="url(#s)"' : ''}/>`;
+    }).join('');
+    const sky = `<svg xmlns="http://www.w3.org/2000/svg" width="${fw}" height="${fh}"><defs><filter id="s"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="${fw}" height="${fh}" fill="${opts.sky}"/><rect y="${top + ph - 4}" width="${fw}" height="${fh}" fill="${opts.ground}"/>${flakes}</svg>`;
+    img = sharp(Buffer.from(sky)).composite([{ input: fg, top, left: 0 }]);
+  } else if (opts.square) {
     // Same-size square for gallery tiles: crop the largest square at x/y, then scale to opts.square
     const { width, height } = await sharp(src).rotate().metadata();
     const side = Math.min(width, height);

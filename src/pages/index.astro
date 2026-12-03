@@ -23,6 +23,8 @@ const clips = [
 ];
 
 const nextOpen = comingUp.find((r) => r.registrationOpen);
+// This month's highlight: the Virtual Santa Run, shown above the next Liloan run
+const santa = comingUp[0];
 const abs = (p: string) => new URL(p, Astro.site).toString();
 const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPhoto].map((n) => photoUrl(n, Astro.site)));
 ---
@@ -108,6 +110,37 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
     }
   </section>
 
+  <!-- THIS MONTH: Virtual Santa Run -->
+  <section class="section next next--flip">
+    <div class="wrap next__grid">
+      <div class="next__media">
+        <Photo name="santa-run-feature" alt={santa.posterAlt} sizes="(max-width: 900px) 100vw, 55vw" />
+      </div>
+      <div class="next__info">
+        <span class="eyebrow">This month · Registration {santa.registrationOpen ? 'open' : 'opens soon'}</span>
+        <SplitHeading lines={santa.headingLines} accentLast />
+        <p class="lede" data-fade>{santa.blurb}</p>
+        <dl class="facts" data-fade>
+          <div><dt>When</dt><dd>{santa.dateLabel}</dd></div>
+          <div><dt>Where</dt><dd>Anywhere in the world, virtual</dd></div>
+          <div><dt>Entry</dt><dd>Free</dd></div>
+          <div><dt>Distance</dt><dd>10 km</dd></div>
+        </dl>
+        <div class="countdown" data-countdown={`${santa.date}T00:00:00+08:00`} data-fade aria-label="Countdown to the Santa Run">
+          <div><span data-d>00</span><small>Days</small></div>
+          <div><span data-h>00</span><small>Hrs</small></div>
+          <div><span data-m>00</span><small>Min</small></div>
+          <div><span data-s>00</span><small>Sec</small></div>
+        </div>
+        <div class="next__actions" data-fade>
+          <RegisterButton run={santa} />
+          <a href={url('/events/#coming-up')} class="btn btn--ghost">Full details</a>
+        </div>
+        <p class="muted small" data-fade>Your race bib is emailed to you as soon as you sign up. <a class="link" href={santa.link} target="_blank" rel="noopener">{santa.linkLabel}</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- NEXT EVENT -->
   <section class="section next">
     <div class="wrap next__grid">
@@ -116,7 +149,7 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
         {currentEvent.featureTag && <span class="next__tag">{currentEvent.featureTag}</span>}
       </div>
       <div class="next__info">
-        <span class="eyebrow">Next run · Registration {currentEvent.registrationOpen ? 'open' : 'closed'}</span>
+        <span class="eyebrow">Coming up · Registration {currentEvent.registrationOpen ? 'open' : 'closed'}</span>
         <SplitHeading lines={currentEvent.headingLines} accentLast />
         <p class="lede" data-fade>{currentEvent.tagline}</p>
         <dl class="facts" data-fade>
@@ -562,9 +595,23 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
     font-size: 14px;
     margin: 0;
   }
+  /* Two features in a row: one section's worth of space between them, image sides alternate */
+  .next + .next {
+    padding-top: 0;
+  }
+  .next--flip .next__grid {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .next--flip .next__media {
+    order: 2;
+  }
   @media (max-width: 900px) {
-    .next__grid {
+    .next__grid,
+    .next--flip .next__grid {
       grid-template-columns: 1fr;
+    }
+    .next--flip .next__media {
+      order: 0;
     }
   }
 
