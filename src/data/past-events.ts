@@ -1,10 +1,11 @@
 // Past events, newest first. Photos are file names in src/assets/photos (without .jpg).
+// `photos`: the 3 preview tiles on the Events page archive (shown as equal squares).
 // Each run gets its own page at /events/<slug>/ built from these fields.
 export const pastEvents = [
   {
     slug: 'haunted-night-run-2026',
     date: '2026-11-07',
-    name: 'Haunted Night Run',
+    name: 'Haunted Night Run 2026',
     fullName: 'Haunted Night Run 2026',
     headingLines: ['Haunted', 'Night Run', '2026'],
     when: 'November 2026',
@@ -21,7 +22,7 @@ export const pastEvents = [
     cover: 'haunted-night-run-2026-liloan-cebu',
     // Keep the LPG tank in frame when the card crops the tall photo
     coverPosition: 'center top',
-    photos: ['hnr26-catrina', 'hnr26-joy', 'hnr26-fairy', 'hnr26-thumbs', 'hnr26-witch', 'hnr26-kids', 'hnr26-nun', 'hnr26-bakeria'],
+    photos: ['hnr26-catrina', 'hnr26-fairy', 'hnr26-bakeria'],
     gallery: [
       'hnr26-warmup',
       'hnr26-catrina',
@@ -78,7 +79,7 @@ export const pastEvents = [
     ],
     cover: 'cielos-happy-pace-2026-liloan-cebu',
     // Archive preview on the Events page
-    photos: ['cielo26-runners-2', 'cielo26-family', 'cielo26-friends', 'cielo26-squad', 'foam-party', 'cielo26-dad', 'cielo26-bibs', 'zumba-night'],
+    photos: ['cielo26-runners-2', 'foam-party', 'cielo26-dad'],
     // Full gallery on the run's page
     gallery: [
       'cielo26-runners-1',
@@ -240,7 +241,7 @@ export const pastEvents = [
   {
     slug: 'haunted-night-run-2025',
     date: '2025-10-31', // from the event posters
-    name: 'Haunted Night Run',
+    name: 'Haunted Night Run 2025',
     fullName: 'Haunted Night Run 2025',
     headingLines: ['Haunted', 'Night Run', '2025'],
     when: 'October 2025',
@@ -255,7 +256,7 @@ export const pastEvents = [
       'Every finisher went home with a medal, and the night proved what we hoped: Liloan wanted a run that was about showing up and having fun together. The Haunted Night Run returned on November 7, 2026, with 548 runners.',
     ],
     cover: 'hnr25-group',
-    photos: ['hnr25-dino', 'hnr25-capes', 'hnr25-jump', 'hnr25-skeletons', 'hnr25-alien', 'hnr25-queen', 'hnr25-team', 'hnr25-medals'],
+    photos: ['hnr25-dino', 'hnr25-jump', 'hnr25-medals'],
     gallery: [
       'hnr25-crowd',
       'hnr25-dino',

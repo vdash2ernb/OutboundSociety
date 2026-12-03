@@ -117,7 +117,7 @@ const pastImages = Object.fromEntries(
             </div>
             <div class="photo-grid past__photos">
               {e.photos.map((p) => (
-                <Photo name={p} alt={`${e.name}, ${e.when}`} sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, 20vw" />
+                <Photo name={p} alt={`${e.name}, ${e.when}`} sizes="(max-width: 900px) 33vw, 20vw" />
               ))}
             </div>
           </div>
@@ -250,6 +250,11 @@ const pastImages = Object.fromEntries(
   }
   .past__more {
     font-weight: 700;
+  }
+  /* three equal square previews per run, one row at every screen size */
+  .past__photos {
+    --cols: 3;
+    align-self: start;
   }
   .past__text p {
     margin: 0 0 12px;
