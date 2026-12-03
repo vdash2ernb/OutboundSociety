@@ -3,40 +3,57 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import SplitHeading from '../components/SplitHeading.astro';
 import Marquee from '../components/Marquee.astro';
+import RegisterButton from '../components/RegisterButton.astro';
+import { url } from '../lib/url';
 import { site } from '../data/site';
 import { breadcrumbs } from '../lib/schema';
 
 const services = [
   {
     n: '01',
-    title: 'Community runs',
-    text: 'Creative, family-friendly running events for every fitness level: night runs, costume runs, birthday runs and fiesta fundraisers.',
+    title: 'Community Running Events',
+    text: 'We organize accessible, creative, and family-friendly running experiences, including themed runs, fun runs, wellness activities, and community fundraisers.',
   },
   {
     n: '02',
-    title: 'Event management',
-    text: 'End-to-end planning, logistics and execution for brand activations, sports gatherings and non-profit initiatives across Cebu.',
+    title: 'Event Planning and Management',
+    text: 'We collaborate with organizations, businesses, and community groups to plan, coordinate, promote, and execute events from concept to event day.',
   },
   {
     n: '03',
-    title: 'Digital marketing',
-    text: 'Amplifying local wellness movements and grassroots events with campaigns that bring people to the start line.',
+    title: 'Digital Marketing and Promotions',
+    text: 'We help amplify local events, wellness initiatives, and community movements through digital campaigns, creative content, and social media promotions.',
   },
 ];
 
 const values = [
-  { k: 'Inclusive', v: 'No cut-off pressure. Walkers, kids, seniors and first-timers belong here as much as racers.' },
-  { k: 'Intentional', v: 'Routes chosen with care: the bridge, the lighthouse, the coast, the businesses that make Liloan home.' },
-  { k: 'Safe', v: 'Marshals, hydration stations, kid-only routes and clear briefings before every gun start.' },
-  { k: 'Non-profit', v: 'Every peso we earn goes straight back into organizing the next run and growing the community.' },
+  {
+    k: 'Inclusive by nature',
+    v: 'Every pace belongs. Whether you run, jog, or walk, you’re welcome. We create experiences where families, kids, seniors, beginners, and experienced runners can participate together.',
+  },
+  {
+    k: 'Meaningful by design',
+    v: 'Every event has a purpose. Whether it’s promoting wellness, supporting a local cause, discovering a community, or simply bringing people together, we want every experience to mean something.',
+  },
+  {
+    k: 'Community first',
+    v: 'We believe local communities grow stronger when people support one another. We work with local businesses, organizations, sponsors, and volunteers to create opportunities that benefit everyone.',
+  },
+  {
+    k: 'Experiences worth remembering',
+    v: 'We go beyond traditional race formats. From themed night runs to community celebrations and creative events, we make every route and every gathering an opportunity to create lasting memories.',
+  },
 ];
+
+const mission =
+  'Our mission is simple: make movement more accessible, build genuine connections, and create experiences that bring communities closer together.';
 
 const abs = (p: string) => new URL(p, Astro.site).toString();
 ---
 
 <Base
   title={`About ${site.name} | Running Community in Liloan, Cebu`}
-  description="Outbound Society is a Cebuano non-profit running community and event organizer founded by Roefan Jugalbot in Catarman, Liloan. Inclusive runs, event management and digital marketing across Cebu North."
+  description="Outbound Society is a community-driven event organization in Liloan, Cebu: inclusive running events, wellness activities, event management and digital marketing across Cebu North."
   image="hnr25-crew"
   imageAlt="Outbound Society runners with their medals in Liloan, Cebu"
   schema={[
@@ -44,46 +61,60 @@ const abs = (p: string) => new URL(p, Astro.site).toString();
     breadcrumbs(abs, [{ name: 'About', path: '/about/' }]),
   ]}
 >
+  <!-- ABOUT OUTBOUND SOCIETY -->
   <section class="ahero wrap">
     <span class="eyebrow">About Outbound Society</span>
-    <SplitHeading as="h1" lines={['Running for', 'a better', 'tomorrow.']} accentLast />
+    <SplitHeading as="h1" lines={['Every route', 'has a', 'story.']} accentLast />
     <div class="ahero__grid">
       <Photo name="hnr25-crew" alt="Runners with their medals in front of Bakeria Box" sizes="(max-width: 900px) 100vw, 55vw" loading="eager" parallax />
       <div class="ahero__text" data-fade>
         <p class="lede">
-          Outbound Society is a non-profit event organizer creating intentional, inclusive and meaningful running experiences while breaking the norms of traditional racing.
+          We're not just organizing runs. We're creating reasons for people to move, connect, explore, and become part of something bigger.
         </p>
         <p class="muted">
-          Founded by {site.founder} and based in Purok Ube, Catarman, Liloan, we bring communities together through movement, wellness and genuine human connection, from first-ever 3 km walks to personal-best chases.
+          Outbound Society is a community-driven event organization based in Liloan, Cebu, bringing people together through inclusive running events, wellness activities, and meaningful community experiences.
+        </p>
+        <p class="muted">
+          From first-time runners taking their first 3KM steps to experienced athletes chasing personal bests, everyone deserves a place at the starting line.
         </p>
       </div>
     </div>
   </section>
 
-  <Marquee items={['Move', 'Meet new friends', 'Run together', 'Repeat']} />
+  <Marquee items={['Move', 'Connect', 'Explore', 'Belong']} />
 
   <section class="section wrap mission">
     <div class="mission__big display" data-words>
-      {'Our goal is simple: create more chances for people to move, meet new friends and enjoy running together.'.split(' ').map((w) => <span class="w">{w} </span>)}
+      {mission.split(' ').map((w) => <span class="w">{w} </span>)}
     </div>
   </section>
 
+  <!-- WHY WE EXIST -->
   <section class="section wrap story">
     <div class="story__photo">
       <Photo name="cielo26-dad" alt="A father and his daughter smiling after a night run" sizes="(max-width: 900px) 100vw, 40vw" parallax />
     </div>
     <div class="story__text">
-      <span class="eyebrow">Why we do this</span>
-      <SplitHeading lines={['Saved from', 'his baon.']} accentLast />
-      <p class="lede" data-fade>
-        One night, a high-school student messaged us right after registering for the Haunted Night Run. He had saved his school allowance, little by little, so he could afford to join.
+      <span class="eyebrow">Why we exist</span>
+      <SplitHeading lines={['Everyone deserves', 'a place at the', 'starting line.']} accentLast />
+      <p class="lede" data-fade>We believe running should be accessible to everyone, regardless of age, experience, pace, or background.</p>
+      <p class="muted" data-fade>
+        Sometimes, joining a run means more than crossing a finish line. It means making new friends, spending time with family, supporting a local cause, discovering new places, or simply doing something for yourself.
       </p>
       <p class="muted" data-fade>
-        That's the kind of runner we build for. It's why our entry fees stay low, why every peso goes back into the community, and why the finish line is a celebration for everyone who crosses it, not just the fastest.
+        We started Outbound Society with this belief: the best running experiences aren't always about who finishes first. They're about the people, stories, and memories created along the way.
+      </p>
+      <blockquote class="story__quote" data-fade>
+        <p>One student once shared that he had been saving his school allowance little by little just to afford joining one of our runs.</p>
+        <p class="story__stayed">That stayed with us.</p>
+      </blockquote>
+      <p class="muted" data-fade>
+        It's a reminder of why we strive to keep our events accessible, make every experience worthwhile, and give everyone something to look forward to.
       </p>
     </div>
   </section>
 
+  <!-- WHAT WE STAND FOR -->
   <section class="section values">
     <div class="wrap">
       <span class="eyebrow">What we stand for</span>
@@ -100,11 +131,12 @@ const abs = (p: string) => new URL(p, Astro.site).toString();
     </div>
   </section>
 
+  <!-- WHAT WE DO -->
   <section class="section wrap services">
     <div class="services__head">
       <span class="eyebrow">What we do</span>
-      <SplitHeading lines={['More than', 'a run club.']} />
-      <p class="muted" data-fade>Beyond our own signature runs, we plan and promote events for local brands and community initiatives across Cebu North.</p>
+      <SplitHeading lines={['More than', 'running events.']} />
+      <p class="muted" data-fade>Outbound Society creates and manages experiences that bring people, businesses, and communities together.</p>
     </div>
     <div class="services__list">
       {
@@ -123,13 +155,37 @@ const abs = (p: string) => new URL(p, Astro.site).toString();
     </div>
   </section>
 
+  <!-- WHERE WE GO -->
   <section class="section wrap where">
-    <div>
-      <span class="eyebrow">Where we run</span>
-      <SplitHeading lines={['Cebu', 'North.']} accentLast />
+    <div class="where__head">
+      <span class="eyebrow">Where we go</span>
+      <SplitHeading lines={['Rooted in Liloan.', 'Growing across Cebu.']} accentLast />
+      <p class="muted" data-fade>
+        Outbound Society started in Liloan, Cebu, with a vision to bring people together through movement and shared experiences.
+      </p>
+      <p class="muted" data-fade>
+        Today, we continue building connections across Cebu North and beyond, working with local communities and partners to create more opportunities for people to participate, explore, and connect.
+      </p>
     </div>
     <div class="where__list" data-fade>
       {site.coverage.map((c) => <span class="display">{c}</span>)}
+    </div>
+  </section>
+
+  <!-- BE PART OF THE MOVEMENT -->
+  <section class="section join">
+    <div class="wrap join__inner">
+      <span class="eyebrow">Be part of the movement</span>
+      <SplitHeading lines={['Your next story', 'starts here.']} accentLast />
+      <p class="lede" data-fade>
+        Whether you're joining your first community run, looking for your next running challenge, supporting a local initiative, or interested in collaborating with us, there's a place for you at Outbound Society.
+      </p>
+      <p class="join__line" data-fade>Come as you are. Find your pace. Meet your people.</p>
+      <p class="join__tag display" data-fade>Every route has a story. <span class="accent">Let's make yours count.</span></p>
+      <div class="join__actions" data-fade>
+        <RegisterButton label="Join the next run" />
+        <a href={url('/events/')} class="btn btn--ghost">See our events</a>
+      </div>
     </div>
   </section>
 </Base>
@@ -310,5 +366,69 @@ const abs = (p: string) => new URL(p, Astro.site).toString();
     .where {
       grid-template-columns: 1fr;
     }
+  }
+  .story__quote {
+    margin: 8px 0;
+    padding-left: 22px;
+    border-left: 3px solid var(--orange);
+    display: grid;
+    gap: 10px;
+  }
+  .story__quote p {
+    margin: 0;
+    font-size: clamp(18px, 1.6vw, 24px);
+    line-height: 1.45;
+  }
+  .story__quote .story__stayed {
+    font-weight: 800;
+    color: var(--orange);
+  }
+  .story__text :global(h2) {
+    font-size: clamp(44px, min(5.6vw, 11vh), 100px);
+  }
+
+  .where__head {
+    display: grid;
+    gap: 20px;
+  }
+  .where__head p {
+    margin: 0;
+  }
+  .where__head :global(h2) {
+    font-size: clamp(44px, 5vw, 92px);
+  }
+
+  .join {
+    background: var(--bg-2);
+  }
+  .join__inner {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+  .join__inner :global(h2) {
+    font-size: clamp(56px, min(9vw, 16vh), 170px);
+  }
+  .join__inner .lede {
+    max-width: 62ch;
+    margin: 0;
+  }
+  .join__line {
+    margin: 0;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .join__tag {
+    margin: 0;
+    font-size: clamp(28px, 3.4vw, 56px);
+    line-height: 1;
+  }
+  .join__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
   }
 </style>
