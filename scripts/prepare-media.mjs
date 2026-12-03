@@ -188,8 +188,9 @@ const photos = [
   // Upcoming
   ['hs27-poster', `${FB}/posters-2026-12/heart-and-sole-2027-poster.png`],
   ['hs27-cupid', `${FB}/posters-2026-12/heart-and-sole-2027-cupid.webp`],
-  ['santa-run-feature', `${FB}/posters-2026-12/santa-run-2026-register-now.webp`, { frame: [1600, 2000], y: 0.55, sky: '#5c060c', ground: '#fffff6' }],
-  ['santa-run-poster', `${FB}/posters-2026-12/santa-run-2026-register-now.webp`],
+  // Virtual Santa Run 2026: 4:5 poster, the same size as the Heart & Sole 2027 cupid feature
+  ['santa-run-feature', `${FB}/posters-2026-12/santa-run-2026-portrait.webp`],
+  ['santa-run-poster', `${FB}/posters-2026-12/santa-run-2026-portrait.webp`],
 ];
 
 const outDir = 'src/assets/photos';

@@ -86,7 +86,7 @@ export const comingUp = [
     blurb:
       'A free 10 km Christmas run. Runners in different countries run on the same day and wear an official virtual race bib. Sign up and your bib is emailed to you right away.',
     poster: 'santa-run-poster',
-    posterAlt: 'Virtual Santa Run poster: a running Santa Claus with a race bib',
+    posterAlt: 'Virtual Santa Run poster: a running Santa Claus with race bib 1225, the Outbound Society and Strava logos, and Register Now',
     link: 'https://strava.app.link/9qbX0VCni8b',
     linkLabel: 'Join the Strava group',
     soonNote: 'Registration and race-bib details are posted in our Strava group.',

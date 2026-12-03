@@ -133,10 +133,11 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
           <div><span data-s>00</span><small>Sec</small></div>
         </div>
         <div class="next__actions" data-fade>
-          <RegisterButton run={santa} />
-          <a href={url('/events/#coming-up')} class="btn btn--ghost">Full details</a>
+          {santa.registrationOpen && <RegisterButton run={santa} />}
+          {santa.ebib && <a class="btn btn--ghost" href={url('/e-bib/')}>Get your e-bib →</a>}
+          <a class="btn btn--ghost" href={santa.link} target="_blank" rel="noopener">{santa.linkLabel} ↗</a>
         </div>
-        <p class="muted small" data-fade>Your race bib is emailed to you as soon as you sign up. <a class="link" href={santa.link} target="_blank" rel="noopener">{santa.linkLabel}</a></p>
+        <p class="muted small" data-fade>Your race bib is emailed to you as soon as you sign up.</p>
       </div>
     </div>
   </section>
