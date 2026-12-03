@@ -61,7 +61,7 @@ export const currentEvent = {
   notes: 'Race-day updates are posted on our Facebook page.',
   // Kids' candy stations (Haunted Night Run only). Hidden when empty.
   candyStations: [] as string[],
-  sponsors: ["Chen's Creations"],
+  sponsors: ['Roefan Jugalbot'],
   // The sponsor poster, shown on the run page. Leave empty to hide it.
   sponsorPoster: '',
   sponsorPosterAlt: '',

@@ -82,6 +82,7 @@ const photos = [
   ['hs26-gallery-01', `${FB}/heart-and-sole-2026/hs26-src-02.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
   // Group photo at the Liloan baywalk: the wide banner behind the Events page header
   ['hs26-group-hero', `${FB}/heart-and-sole-2026/hs26-group-baywalk.jpg`],
+  ['roe26-group-hero', `${FB}/roes-birthday-run-2026/roe26-group-court.jpg`],
   ['hs26-gallery-02', `${FB}/heart-and-sole-2026/hs26-src-03.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
   ['hs26-gallery-03', `${FB}/heart-and-sole-2026/hs26-src-04.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
   ['hs26-gallery-04', `${FB}/heart-and-sole-2026/hs26-src-05.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
