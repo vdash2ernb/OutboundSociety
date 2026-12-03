@@ -79,7 +79,6 @@ const photos = [
   ['roe26-gallery-36', `${FB}/roes-birthday-run-2026/roes-birthday-run-2026-gallery-36.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
   ['roe26-gallery-37', `${FB}/roes-birthday-run-2026/roes-birthday-run-2026-gallery-37.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
   ['roe26-gallery-38', `${FB}/roes-birthday-run-2026/roes-birthday-run-2026-gallery-38.jpg`, { square: 1200, x: 0.45, y: 0.5 }],
-  ['roe26-gallery-39', `${FB}/roes-birthday-run-2026/roes-birthday-run-2026-gallery-39.jpg`, { square: 1200, x: 0.5, y: 0.5 }],
   // Cielo's Happy Pace (Aug 29, 2026)
   ['cielo26-poster', tl(214)],
   ['cielo26-runners-1', tl(146)],

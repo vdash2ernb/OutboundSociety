@@ -6,13 +6,11 @@ import Marquee from '../components/Marquee.astro';
 import RegisterButton from '../components/RegisterButton.astro';
 import KeyFacts from '../components/KeyFacts.astro';
 import EventDetails from '../components/EventDetails.astro';
-import Faq from '../components/Faq.astro';
-import { faqs } from '../data/faqs';
 import { url } from '../lib/url';
 import { currentEvent as ev, comingUp } from '../data/current-event';
 import { pastEvents } from '../data/past-events';
 import { site } from '../data/site';
-import { currentEventSchema, upcomingSchema, pastEventSchemas, faqSchema, breadcrumbs } from '../lib/schema';
+import { currentEventSchema, upcomingSchema, pastEventSchemas, breadcrumbs } from '../lib/schema';
 import { photoUrl } from '../lib/photo-url';
 
 const abs = (p: string) => new URL(p, Astro.site).toString();
@@ -33,7 +31,6 @@ const pastImages = Object.fromEntries(
     currentEventSchema(abs, eventImages),
     ...comingUp.map((r, i) => upcomingSchema(abs, r, upcomingImages[i])),
     ...pastEventSchemas(abs, (n) => pastImages[n]),
-    faqSchema(faqs),
     breadcrumbs(abs, [{ name: 'Events', path: '/events/' }]),
   ]}
 >
@@ -74,9 +71,6 @@ const pastImages = Object.fromEntries(
   </EventDetails>
 
   <Marquee items={['Thank you to our sponsors', ...ev.sponsors]} />
-
-  <!-- FAQ + DECLARATION -->
-  <Faq />
 
   <!-- COMING UP -->
   <section class="section upnext" id="coming-up">

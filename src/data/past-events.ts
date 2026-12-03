@@ -173,7 +173,6 @@ export const pastEvents = [
       'roe26-gallery-36',
       'roe26-gallery-37',
       'roe26-gallery-38',
-      'roe26-gallery-39',
     ],
   },
   {
