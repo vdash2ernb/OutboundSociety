@@ -3,6 +3,47 @@
 // Each run gets its own page at /events/<slug>/ built from these fields.
 export const pastEvents = [
   {
+    slug: 'srcdc-alumni-pickleball-meet-2026',
+    date: '2026-11-14',
+    name: 'SRCDC Alumni Pickleball Meet 2026',
+    fullName: 'SRCDC Alumni Pickleball Meet 2026',
+    headingLines: ['SRCDC Alumni', 'Pickleball', '2026'],
+    when: 'November 2026',
+    where: 'Pickle Park at Woodlands, Yati, Liloan',
+    summary:
+      'We hosted the first San Roque College de Cebu alumni pickleball meet: a night of games, old classmates and new friends at Pickle Park.',
+    description:
+      'SRCDC Alumni Pickleball Meet 2026: Outbound Society hosted San Roque College de Cebu alumni for a night of pickleball at Pickle Park at Woodlands, Liloan, Cebu. Photos inside.',
+    story: [
+      'On November 14, 2026, Outbound Society hosted the SRCDC Alumni Pickleball Meet at Pickle Park at Woodlands in Yati, Liloan.',
+      'Alumni of San Roque College de Cebu came back together on the courts: some to compete, some to play their first rally, and everyone to catch up. The night was about sport, camaraderie and meaningful connections.',
+      'Thank you, San Roque College de Cebu, for trusting Outbound Society to be part of this gathering, and to the sponsors who made it happen. Here’s to more events that bring communities together. Photos by Iskwad.',
+    ],
+    cover: 'srcdc26-cover',
+    photos: ['srcdc26-gallery-01', 'srcdc26-gallery-07', 'srcdc26-gallery-08'],
+    gallery: [
+      'srcdc26-gallery-01',
+      'srcdc26-gallery-02',
+      'srcdc26-gallery-03',
+      'srcdc26-gallery-04',
+      'srcdc26-gallery-05',
+      'srcdc26-gallery-06',
+      'srcdc26-gallery-07',
+      'srcdc26-gallery-08',
+      'srcdc26-gallery-09',
+      'srcdc26-gallery-10',
+      'srcdc26-gallery-11',
+      'srcdc26-gallery-12',
+      'srcdc26-gallery-13',
+      'srcdc26-gallery-14',
+      'srcdc26-gallery-15',
+      'srcdc26-gallery-16',
+      'srcdc26-gallery-17',
+      'srcdc26-gallery-18',
+      'srcdc26-gallery-19',
+    ],
+  },
+  {
     slug: 'haunted-night-run-2026',
     date: '2026-11-07',
     name: 'Haunted Night Run 2026',
