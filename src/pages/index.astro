@@ -22,14 +22,6 @@ const clips = [
   { src: url('/video/hero-bridge.mp4'), poster: url('/video/hero-bridge.jpg'), label: 'Night runners crossing Liloan Bridge at Heart & Sole' },
 ];
 
-const gallery = [
-  { name: 'hnr25-dino', alt: 'A kid runner in an inflatable dinosaur costume' },
-  { name: 'cielo26-friends', alt: 'Two runners holding their race bibs at night' },
-  { name: 'hnr25-jump', alt: 'Runners in skeleton costumes jumping mid-air' },
-  { name: 'foam-party', alt: "Foam party after Cielo's Happy Pace" },
-  { name: 'cielo26-dad', alt: 'A father and daughter after the run' },
-  { name: 'hnr25-queen', alt: 'A runner dressed as a queen at the Haunted Night Run' },
-];
 const nextOpen = comingUp.find((r) => r.registrationOpen);
 const abs = (p: string) => new URL(p, Astro.site).toString();
 const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPhoto].map((n) => photoUrl(n, Astro.site)));
@@ -176,17 +168,6 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
           </a>
         ))
       }
-    </div>
-  </section>
-
-  <!-- GALLERY collage -->
-  <section class="section wrap gallery">
-    <div class="gallery__head">
-      <SplitHeading lines={['Come as', 'you are.']} accentLast />
-      <p class="lede" data-fade>Dinosaurs, witches, first-timers, grandmas and Strava chasers, all on the same start line.</p>
-    </div>
-    <div class="photo-grid gallery__grid">
-      {gallery.map((g) => <Photo name={g.name} alt={g.alt} sizes="(max-width: 600px) 50vw, 33vw" parallax />)}
     </div>
   </section>
 
@@ -659,28 +640,6 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
     .past__card {
       width: 78vw;
       scroll-snap-align: start;
-    }
-  }
-
-  /* GALLERY */
-  .gallery {
-    overflow: hidden;
-  }
-  .gallery__head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 28px;
-    margin-bottom: clamp(40px, 6vw, 90px);
-  }
-  /* Six photos: 3 x 2 on desktop and tablet, 2 x 3 on phones */
-  .gallery__grid {
-    --cols: 3;
-  }
-  @media (max-width: 600px) {
-    .gallery__grid {
-      --cols: 2;
     }
   }
 
