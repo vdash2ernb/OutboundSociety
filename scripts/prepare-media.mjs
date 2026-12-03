@@ -39,6 +39,7 @@ const photos = [
   ['hs26-poster', tl(104)],
   // Roefan Birthday Run (May 23, 2026)
   ['roe26-medal', tl(24)],
+  ['roes-birthday-run-2026-liloan-cebu', `${FB}/roes-birthday-run-2026/roes-birthday-run-2026-liloan-cebu.jpg`],
   // Cielo's Happy Pace (Aug 29, 2026)
   ['cielo26-poster', tl(214)],
   ['cielo26-runners-1', tl(146)],

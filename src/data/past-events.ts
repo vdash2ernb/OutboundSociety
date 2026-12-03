@@ -128,9 +128,9 @@ export const pastEvents = [
       'The Liloan slots sold out, so we opened a virtual run for everyone who still wanted in. Runners near and far logged their kilometers, and a Strava challenge kept everyone moving.',
       'Back in Catarman, the first 100 finishers got a free post-run meal, and the top 5 finishers were recognized at the finish line.',
     ],
-    cover: 'roe26-medal',
+    cover: 'roes-birthday-run-2026-liloan-cebu',
     photos: ['roe26-medal', 'runner-lights', 'night-runner'],
-    gallery: ['roe26-medal', 'runner-lights', 'night-runner'],
+    gallery: ['roes-birthday-run-2026-liloan-cebu', 'roe26-medal', 'runner-lights', 'night-runner'],
   },
   {
     slug: 'heart-and-sole-2026',
