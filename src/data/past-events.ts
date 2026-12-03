@@ -18,7 +18,9 @@ export const pastEvents = [
       'Kids ran a 3 km Trick-or-Treat Run past candy stations hosted by Liloan businesses and went home with treats and loot bags. Adults took the 5 km night route. The costumes were wilder than ever: witches, ghosts, a Catrina, fairies, a nun or two, and the Duster King, who ran the route carrying an LPG tank and went viral for it.',
       'Every finisher got a medal and a meal from The Bakeria, and 34 sponsors filled a raffle so long it took days to post all the winners. Thank you to everyone who ran, volunteered, sponsored and cheered. Photos by Iskwad.',
     ],
-    cover: 'hnr26-warmup',
+    cover: 'haunted-night-run-2026-liloan-cebu',
+    // Keep the LPG tank in frame when the card crops the tall photo
+    coverPosition: 'center top',
     photos: ['hnr26-catrina', 'hnr26-joy', 'hnr26-fairy', 'hnr26-thumbs', 'hnr26-witch', 'hnr26-kids', 'hnr26-nun', 'hnr26-bakeria'],
     gallery: [
       'hnr26-warmup',
@@ -74,7 +76,7 @@ export const pastEvents = [
       'The night started with a Zumba warm-up, so nobody hit the start line cold. Families, friends and whole running crews took on the route together, at whatever pace made them happy.',
       'At the finish the party kept going: a foam party, a lechon feast, and a lot of photos with friends old and new.',
     ],
-    cover: 'cielo26-group-1',
+    cover: 'cielos-happy-pace-2026-liloan-cebu',
     // Archive preview on the Events page
     photos: ['cielo26-runners-2', 'cielo26-family', 'cielo26-friends', 'cielo26-squad', 'foam-party', 'cielo26-dad', 'cielo26-bibs', 'zumba-night'],
     // Full gallery on the run's page
@@ -95,7 +97,17 @@ export const pastEvents = [
       'cielo26-bibs',
       'cielo26-night',
       'cielo26-shirts',
+      'cielo26-group-1',
       'cielo26-group-2',
+      'cielo26-gallery-01',
+      'cielo26-gallery-02',
+      'cielo26-gallery-03',
+      'cielo26-gallery-04',
+      'cielo26-gallery-05',
+      'cielo26-gallery-06',
+      'cielo26-gallery-07',
+      'cielo26-gallery-08',
+      'cielo26-gallery-09',
       'cielo26-poster',
     ],
   },

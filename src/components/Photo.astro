@@ -10,9 +10,11 @@ interface Props {
   class?: string;
   loading?: 'lazy' | 'eager';
   parallax?: boolean;
+  // Which part of the photo stays in view when the frame crops it, e.g. 'center top'
+  position?: string;
 }
 
-const { name, alt, sizes = '(max-width: 800px) 100vw, 50vw', class: cls, loading = 'lazy', parallax = false } = Astro.props;
+const { name, alt, sizes = '(max-width: 800px) 100vw, 50vw', class: cls, loading = 'lazy', parallax = false, position } = Astro.props;
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
 const entry = images[`../assets/photos/${name}.jpg`];
 if (!entry) throw new Error(`Photo not found: ${name}`);
@@ -28,5 +30,6 @@ if (!entry) throw new Error(`Photo not found: ${name}`);
     loading={loading}
     decoding="async"
     data-parallax={parallax ? '' : undefined}
+    style={position ? `object-position: ${position}` : undefined}
   />
 </div>

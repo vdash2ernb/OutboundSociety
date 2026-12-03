@@ -79,7 +79,7 @@ const others = [
   <!-- HEADER -->
   <section class:list={['rhero', { 'rhero--past': !isCurrent }]}>
     <div class="rhero__bg">
-      <Photo name={run.hero} alt="" sizes="100vw" loading="eager" parallax />
+      <Photo name={run.hero} alt="" sizes="100vw" loading="eager" parallax position={past && 'coverPosition' in past ? past.coverPosition : undefined} />
     </div>
     <div class="wrap rhero__content">
       <nav class="crumbs" aria-label="Breadcrumb">

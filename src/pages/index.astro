@@ -168,7 +168,7 @@ const eventImages = await Promise.all([currentEvent.poster, currentEvent.heroPho
       {
         pastEvents.map((e, i) => (
           <a href={url(`/events/${e.slug}/`)} class="past__card">
-            <Photo name={e.cover} alt={`${e.name}, ${e.when}`} sizes="(max-width: 900px) 85vw, 34vw" />
+            <Photo name={e.cover} alt={`${e.name}, ${e.when}`} sizes="(max-width: 900px) 85vw, 34vw" position={'coverPosition' in e ? e.coverPosition : undefined} />
             <div class="past__meta">
               <h3>{e.name}</h3>
               <span class="muted">{e.when} · {e.where}</span>

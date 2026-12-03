@@ -57,6 +57,17 @@ const photos = [
   ['cielo26-night', tl(59)],
   ['cielo26-crew', tl(60)],
   ['cielo26-shirts', mob(42)],
+  ['cielos-happy-pace-2026-liloan-cebu', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-liloan-cebu.jpg`],
+  // Gallery photos by Lens by Louise: square 1200 px tiles. x/y place the crop (0 = left/top edge, 0.5 = centre).
+  ['cielo26-gallery-01', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-01.jpg`, { square: 1200, x: 0.5, y: 0 }],
+  ['cielo26-gallery-02', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-02.jpg`, { square: 1200, x: 0.54, y: 0 }],
+  ['cielo26-gallery-03', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-03.jpg`, { square: 1200, x: 0.5, y: 0.15 }],
+  ['cielo26-gallery-04', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-04.jpg`, { square: 1200, x: 0.5, y: 0 }],
+  ['cielo26-gallery-05', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-05.jpg`, { square: 1200, x: 0.5, y: 0.02 }],
+  ['cielo26-gallery-06', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-06.jpg`, { square: 1200, x: 0.5, y: 0 }],
+  ['cielo26-gallery-07', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-07.jpg`, { square: 1200, x: 0.5, y: 0 }],
+  ['cielo26-gallery-08', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-08.jpg`, { square: 1200, x: 0.5, y: 0 }],
+  ['cielo26-gallery-09', `${FB}/cielos-happy-pace-2026/cielos-happy-pace-2026-gallery-09.jpg`, { square: 1200, x: 0.5, y: 0 }],
   // Community / general
   ['night-runner', mob(56)],
   ['runner-lights', mob(57)],
@@ -93,6 +104,8 @@ const photos = [
   // The viral "Duster King" photos: Iskwad's (shared by DotTv Nationwide) and Fotopedia's (shared by Balitang Bisdak)
   ['duster-king', `${FB}/duster-king/iskwad-album.jpg`],
   ['duster-king-fotopedia', `${FB}/duster-king/balitang-bisdak.jpg`],
+  // Duster King carrying the LPG tank: the Haunted Night Run 2026 cover. The source is only 640 px wide, so it is upscaled 2x.
+  ['haunted-night-run-2026-liloan-cebu', `${FB}/haunted-night-run-2026/haunted-night-run-2026-liloan-cebu.jpg`, { upscale: 2 }],
   // Upcoming
   ['hs27-poster', `${FB}/posters-2026-12/heart-and-sole-2027-poster.png`],
   ['hs27-cupid', `${FB}/posters-2026-12/heart-and-sole-2027-cupid.webp`],
@@ -101,10 +114,25 @@ const photos = [
 
 const outDir = 'src/assets/photos';
 fs.mkdirSync(outDir, { recursive: true });
-for (const [name, src] of photos) {
+for (const [name, src, opts = {}] of photos) {
   const out = path.join(outDir, `${name}.jpg`);
-  await sharp(src).rotate().resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: 84, mozjpeg: true }).toFile(out);
+  let img = sharp(src).rotate();
+  if (opts.square) {
+    // Same-size square for gallery tiles: crop the largest square at x/y, then scale to opts.square
+    const { width, height } = await sharp(src).rotate().metadata();
+    const side = Math.min(width, height);
+    const left = Math.round((width - side) * opts.x);
+    const top = Math.round((height - side) * opts.y);
+    img = img.extract({ left, top, width: side, height: side }).resize(opts.square, opts.square, { kernel: 'lanczos3' });
+    if (side < opts.square) img = img.sharpen({ sigma: 0.6 });
+  } else if (opts.upscale) {
+    // Small source: enlarge with Lanczos and a light sharpen so it stays crisp on large and retina screens
+    const { width } = await sharp(src).metadata();
+    img = img.resize({ width: width * opts.upscale, kernel: 'lanczos3' }).sharpen({ sigma: 0.6 });
+  } else {
+    img = img.resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true });
+  }
+  await img.jpeg({ quality: 84, mozjpeg: true }).toFile(out);
 }
 fs.copyFileSync('source/brand/logo-circle.webp', 'src/assets/logo-circle.webp');
 fs.copyFileSync('source/google-site/images/events-haunted-night-run-2026-poster.jpg', path.join(outDir, 'hnr26-poster.jpg'));
