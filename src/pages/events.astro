@@ -15,8 +15,11 @@ import { photoUrl } from '../lib/photo-url';
 
 const abs = (p: string) => new URL(p, Astro.site).toString();
 const eventImages = await Promise.all([ev.poster, ev.heroPhoto].map((n) => photoUrl(n, Astro.site)));
-const upcomingImages = await Promise.all(comingUp.map((r) => photoUrl(r.poster, Astro.site)));
-const nextOpen = comingUp.find((r) => r.registrationOpen) ?? comingUp[0];
+// Runs whose date has passed drop out of "Coming up" the next time the site is published
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' });
+const upcoming = comingUp.filter((r) => r.date >= today);
+const upcomingImages = await Promise.all(upcoming.map((r) => photoUrl(r.poster, Astro.site)));
+const nextOpen = upcoming.find((r) => r.registrationOpen) ?? upcoming.at(0);
 const pastImages = Object.fromEntries(
   await Promise.all(pastEvents.map(async (e) => [e.cover, await photoUrl(e.cover, Astro.site)] as const))
 );
@@ -24,12 +27,12 @@ const pastImages = Object.fromEntries(
 
 <Base
   title={`${ev.name} · Liloan Fun Runs | ${site.name}`}
-  description={`${ev.name} is on ${ev.dateLabel} at ${ev.venue}, ${ev.address}. ${ev.feeNote}. ${ev.included.join(', ')}. ${ev.registrationOpen ? 'Register online now.' : `Next: ${nextOpen.name}, ${nextOpen.dateLabel}.`}`}
+  description={`${ev.name} is on ${ev.dateLabel} at ${ev.venue}, ${ev.address}. ${ev.feeNote}. ${ev.included.join(', ')}. ${ev.registrationOpen ? 'Register online now.' : nextOpen ? `Next: ${nextOpen.name}, ${nextOpen.dateLabel}.` : ''}`}
   image={ev.featurePhoto}
   imageAlt={`${ev.name}, a community night run in Liloan, Cebu`}
   schema={[
     currentEventSchema(abs, eventImages),
-    ...comingUp.map((r, i) => upcomingSchema(abs, r, upcomingImages[i])),
+    ...upcoming.map((r, i) => upcomingSchema(abs, r, upcomingImages[i])),
     ...pastEventSchemas(abs, (n) => pastImages[n]),
     breadcrumbs(abs, [{ name: 'Events', path: '/events/' }]),
   ]}
@@ -72,12 +75,13 @@ const pastImages = Object.fromEntries(
 
   <Marquee items={['Thank you to our sponsors', ...ev.sponsors]} />
 
-  <!-- COMING UP -->
+  <!-- COMING UP: hidden when nothing else is announced -->
+  {upcoming.length > 0 && (
   <section class="section upnext" id="coming-up">
     <div class="wrap">
       <span class="eyebrow">Coming up</span>
       {
-        comingUp.map((r) => (
+        upcoming.map((r) => (
           <article class="upnext__grid">
             <div>
               <span class="eyebrow">{r.registrationOpen ? 'Registration open' : r.virtual ? 'Virtual run' : 'Save the date'}</span>
@@ -97,6 +101,7 @@ const pastImages = Object.fromEntries(
       }
     </div>
   </section>
+  )}
 
   <!-- ARCHIVE -->
   <section class="section wrap archive">

@@ -41,15 +41,7 @@ const abs = (p: string) => new URL(p, Astro.site).toString();
     <div class="ebib__results" id="ebib-results"></div>
 
     <p class="muted ebib__foot">
-      Not signed up yet?{' '}
-      {
-        run.registrationOpen ? (
-          <a class="link" href={run.registerUrl} target="_blank" rel="noopener">Sign up for the {run.shortName}</a>
-        ) : (
-          <span>Registration is closed.</span>
-        )
-      }
-      {' · '}Questions? <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      Questions? <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
     </p>
   </section>
 </Base>
