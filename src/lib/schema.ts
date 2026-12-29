@@ -125,6 +125,7 @@ export function articleSchema(abs: Abs, item: NewsItem, images: string[]) {
 
 /** A run that already happened, described on its own page */
 export function pastEventSchema(abs: Abs, e: PastEvent, images: string[]) {
+  const virtual = 'virtual' in e && e.virtual;
   return {
     '@type': 'Event',
     '@id': abs(`/events/${e.slug}/#event`),
@@ -132,10 +133,12 @@ export function pastEventSchema(abs: Abs, e: PastEvent, images: string[]) {
     description: e.summary,
     startDate: e.date,
     eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventAttendanceMode: virtual ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
     image: images,
     url: abs(`/events/${e.slug}/`),
-    location: { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Liloan', addressRegion: 'Cebu', addressCountry: 'PH' } },
+    location: virtual
+      ? { '@type': 'VirtualLocation', url: abs(`/events/${e.slug}/`) }
+      : { '@type': 'Place', name: e.where, address: { '@type': 'PostalAddress', addressLocality: 'Liloan', addressRegion: 'Cebu', addressCountry: 'PH' } },
     organizer: orgRef(abs),
   };
 }

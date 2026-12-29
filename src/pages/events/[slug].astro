@@ -26,6 +26,7 @@ export const getStaticPaths = (() => [
 
 const { past } = Astro.props as { past?: PastEvent };
 const isCurrent = !past;
+const isVirtual = !!past && 'virtual' in past && past.virtual;
 const dateLabel = (iso: string) =>
   new Date(`${iso}T12:00:00+08:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila' });
 
@@ -42,7 +43,7 @@ const run = {
   hero: past?.cover ?? ev.heroPhoto,
   social: past?.cover ?? ev.featurePhoto,
   gallery: galleryRun.gallery,
-  galleryAlt: `${galleryRun.fullName}, Liloan, Cebu`,
+  galleryAlt: isVirtual ? galleryRun.fullName : `${galleryRun.fullName}, Liloan, Cebu`,
 };
 
 // Highlights: short clips from the run, and news stories about it
@@ -63,10 +64,10 @@ const others = [
 ---
 
 <Base
-  title={`${run.name} · Liloan, Cebu | ${site.name}`}
+  title={`${run.name}${isVirtual ? '' : ' · Liloan, Cebu'} | ${site.name}`}
   description={run.description}
   image={run.social}
-  imageAlt={`${run.name}, a community run by ${site.name} in Liloan, Cebu`}
+  imageAlt={`${run.name}, a ${isVirtual ? 'virtual' : 'community'} run by ${site.name}${isVirtual ? '' : ' in Liloan, Cebu'}`}
   schema={[
     schema,
     ...(isCurrent ? [faqSchema(faqs)] : []),
@@ -125,7 +126,7 @@ const others = [
             { label: 'Date', value: run.date },
             { label: 'Organized by', value: site.name, note: 'Non-profit community runs' },
             // Last, so a long route name gets the full row on phones
-            { label: 'Where', value: past!.where.split(',')[0], note: past!.where.includes(',') ? `${past!.where.split(',').slice(1).join(',').trim()}, Cebu` : 'Liloan, Cebu' },
+            { label: 'Where', value: past!.where.split(',')[0], note: past!.where.includes(',') ? `${past!.where.split(',').slice(1).join(',').trim()}, Cebu` : isVirtual ? 'Virtual run' : 'Liloan, Cebu' },
           ]
     }
   />
@@ -134,7 +135,7 @@ const others = [
   <section class="section wrap story">
     <div>
       <span class="eyebrow">{isCurrent ? 'The run' : 'The story'}</span>
-      <SplitHeading lines={isCurrent ? ['Run the', 'night.'] : ['How the', 'night went.']} />
+      <SplitHeading lines={isCurrent ? ['Run the', 'night.'] : isVirtual ? ['How the', 'run went.'] : ['How the', 'night went.']} />
     </div>
     <div class="story__text">
       {run.story.map((para, i) => <p class:list={[i === 0 ? 'lede' : 'muted']} data-fade>{para}</p>)}
@@ -202,7 +203,7 @@ const others = [
   <section class="section wrap gallery" id="photos">
     <div class="gallery__head">
       <span class="eyebrow">{isCurrent ? `Last year · ${galleryRun.when}` : 'Photos'}</span>
-      <SplitHeading lines={isCurrent ? ['Last year', 'looked like this.'] : ['From the', 'start line.']} accentLast />
+      <SplitHeading lines={isCurrent ? ['Last year', 'looked like this.'] : isVirtual ? ['From our', 'runners.'] : ['From the', 'start line.']} accentLast />
       {
         isCurrent && (
           <a class="link" href={url(`/events/${galleryRun.slug}/`)}>

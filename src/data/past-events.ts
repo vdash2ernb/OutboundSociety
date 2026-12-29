@@ -3,6 +3,56 @@
 // Each run gets its own page at /events/<slug>/ built from these fields.
 export const pastEvents = [
   {
+    slug: 'virtual-santa-run-2026',
+    date: '2026-12-25',
+    name: 'Virtual Santa Run 2026',
+    fullName: 'Virtual Santa Run 2026',
+    headingLines: ['Virtual', 'Santa Run', '2026'],
+    when: 'December 2026',
+    where: 'Anywhere in the world',
+    // Run from anywhere: the run page and search data leave out Liloan as the venue
+    virtual: true,
+    summary:
+      'Our free Christmas run: 10 km, anywhere in the world. Runners wore their official virtual bibs from Cebu to Malaysia and Ireland.',
+    description:
+      'Virtual Santa Run 2026: a free 10 km Christmas run by Outbound Society. Runners joined from the Philippines, Malaysia and Ireland. Photos inside.',
+    story: [
+      'The Virtual Santa Run was our Christmas run for December 2026: 10 km, free to join, and open to anyone, anywhere in the world.',
+      'There was no start line to travel to. Everyone picked their own route, ran it with an official virtual race bib, and shared the finish online. Photos came in from Cebu City, Mandaue, Consolacion, Marikina, Pasig, Taguig and Bulacan, and from as far as Kuala Lumpur and Ireland.',
+      'Some ran in the morning, some after dark, and a few wore the Santa hat. Thank you to everyone who made a run part of their Christmas. Photos by our runners.',
+    ],
+    cover: 'santa26-cover',
+    // Keep the Santa hat and bib in frame when a card crops the wide photo
+    coverPosition: '25% center',
+    photos: ['santa26-gallery-01', 'santa26-gallery-02', 'santa26-gallery-03'],
+    gallery: [
+      'santa26-gallery-01',
+      'santa26-gallery-02',
+      'santa26-gallery-03',
+      'santa26-gallery-04',
+      'santa26-gallery-05',
+      'santa26-gallery-06',
+      'santa26-gallery-07',
+      'santa26-gallery-08',
+      'santa26-gallery-09',
+      'santa26-gallery-10',
+      'santa26-gallery-11',
+      'santa26-gallery-12',
+      'santa26-gallery-13',
+      'santa26-gallery-14',
+      'santa26-gallery-15',
+      'santa26-gallery-16',
+      'santa26-gallery-17',
+      'santa26-gallery-18',
+      'santa26-gallery-19',
+      'santa26-gallery-20',
+      'santa26-gallery-21',
+      'santa26-gallery-22',
+      'santa26-gallery-23',
+      'santa26-gallery-24',
+    ],
+  },
+  {
     slug: 'srcdc-alumni-pickleball-meet-2026',
     date: '2026-11-14',
     name: 'SRCDC Alumni Pickleball Meet 2026',
