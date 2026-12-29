@@ -24,6 +24,8 @@ export const pastEvents = [
     cover: 'santa26-cover',
     // Keep the Santa hat and bib in frame when a card crops the wide photo
     coverPosition: '25% center',
+    // Tall photo for the "Past runs" card on the Home page, in place of the wide cover
+    homePhoto: 'santa26-home',
     photos: ['santa26-gallery-01', 'santa26-gallery-02', 'santa26-gallery-03'],
     gallery: [
       'santa26-gallery-01',
